@@ -1,0 +1,11 @@
+/Users/nataliia/Desktop/Лаб аппз/LogicSimulationGame/bin/Debug/net9.0/LogicSimulationGame.deps.json
+/Users/nataliia/Desktop/Лаб аппз/LogicSimulationGame/bin/Debug/net9.0/LogicSimulationGame.dll
+/Users/nataliia/Desktop/Лаб аппз/LogicSimulationGame/bin/Debug/net9.0/LogicSimulationGame.pdb
+/Users/nataliia/Desktop/Лаб аппз/LogicSimulationGame/obj/Debug/net9.0/LogicSimulationGame.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nataliia/Desktop/Лаб аппз/LogicSimulationGame/obj/Debug/net9.0/LogicSimulationGame.AssemblyInfoInputs.cache
+/Users/nataliia/Desktop/Лаб аппз/LogicSimulationGame/obj/Debug/net9.0/LogicSimulationGame.AssemblyInfo.cs
+/Users/nataliia/Desktop/Лаб аппз/LogicSimulationGame/obj/Debug/net9.0/LogicSimulationGame.csproj.CoreCompileInputs.cache
+/Users/nataliia/Desktop/Лаб аппз/LogicSimulationGame/obj/Debug/net9.0/LogicSimulationGame.dll
+/Users/nataliia/Desktop/Лаб аппз/LogicSimulationGame/obj/Debug/net9.0/refint/LogicSimulationGame.dll
+/Users/nataliia/Desktop/Лаб аппз/LogicSimulationGame/obj/Debug/net9.0/LogicSimulationGame.pdb
+/Users/nataliia/Desktop/Лаб аппз/LogicSimulationGame/obj/Debug/net9.0/ref/LogicSimulationGame.dll

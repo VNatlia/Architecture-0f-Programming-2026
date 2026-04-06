@@ -80,15 +80,15 @@ namespace Presentation
                             Console.WriteLine();
                             WriteLineColor("Користувач ще не увійшов", ConsoleColor.Red);
                             Console.WriteLine();
-                            
+
                         }
-                            else
+                        else
                         {
                             Console.WriteLine();
                             OpenGameLibraryMenu(gamesLibrary);
                             Console.WriteLine();
                         }
-                        
+
                         break;
 
                     case "4":
@@ -222,8 +222,8 @@ namespace Presentation
                                 MultiplayerAction(game);
                             else
                                 Console.WriteLine();
-                                WriteLineColor("Ця гра не підтримує мультиплеєр.", ConsoleColor.Red);
-                                Console.WriteLine();
+                            WriteLineColor("Ця гра не підтримує мультиплеєр.", ConsoleColor.Red);
+                            Console.WriteLine();
                             break;
 
                         case "8":
@@ -231,8 +231,8 @@ namespace Presentation
                                 StreamAction(game);
                             else
                                 Console.WriteLine();
-                                WriteLineColor("Трансляція недоступна для цієї гри або платформи.", ConsoleColor.Red);
-                                Console.WriteLine();
+                            WriteLineColor("Трансляція недоступна для цієї гри або платформи.", ConsoleColor.Red);
+                            Console.WriteLine();
                             break;
 
                         case "9":
@@ -513,3 +513,5 @@ namespace Presentation
         }
     }
 }
+
+// UI updated

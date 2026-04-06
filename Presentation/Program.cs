@@ -398,7 +398,7 @@ namespace Presentation
             {
                 _gameFactory.CreateGame(GameGenre.Strategy, "Civilization VII", new HardwareRequirement(4f, 8, 50)),
                 _gameFactory.CreateGame(GameGenre.RPG, "Baldur's Gate 3", new HardwareRequirement(6f, 12, 150)),
-                _gameFactory.CreateGame(GameGenre.Adventure, "Genshin Impact", new HardwareRequirement(2f, 4, 20))
+                _gameFactory.CreateGame(GameGenre.Adventure, "Genshin Impacсt", new HardwareRequirement(2f, 4, 20))
             };
         }
 

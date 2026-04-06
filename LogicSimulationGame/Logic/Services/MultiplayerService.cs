@@ -16,8 +16,6 @@ public class MultiplayerService
 
             if (connectedControllers < rpgGame.MinControllersRequired)
                 throw new Exception("Недостатньо контроллерів для мультиплеєра");
-
-            Console.WriteLine("Мультиплеєр активований");
         }
         else
         {

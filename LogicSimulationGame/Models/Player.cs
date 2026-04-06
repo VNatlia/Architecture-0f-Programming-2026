@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace LogicSimulationGame.Models;
 
@@ -35,6 +36,6 @@ public class Player
 
     public bool OwnsGame(Game game)
     {
-       return _library.Contains(game);
+        return _library.Contains(game);
     }
 }

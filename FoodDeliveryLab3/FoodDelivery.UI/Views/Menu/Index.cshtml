@@ -1,0 +1,138 @@
+@using FoodDelivery.BLL.DTOs
+@model List<FoodDelivery.BLL.DTOs.DishDTO>
+
+@{
+    var daysUk = new Dictionary<DayOfWeek, string> {
+        { DayOfWeek.Monday, "Понеділок" }, { DayOfWeek.Tuesday, "Вівторок" },
+        { DayOfWeek.Wednesday, "Середа" }, { DayOfWeek.Thursday, "Четвер" },
+        { DayOfWeek.Friday, "П'ятниця" }, { DayOfWeek.Saturday, "Субота" },
+        { DayOfWeek.Sunday, "Неділя" }
+    };
+    DayOfWeek selectedDay = ViewBag.SelectedDay;
+
+    List<DayOfWeek> alternativeDays = ViewBag.AlternativeDays as List<DayOfWeek>;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Доставка їжі - Меню</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .success-box { background-color: #d4edda; color: #155724; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .error { color: red; font-weight: bold; }
+        .info-box { background-color: #fff3cd; color: #856404; padding: 15px; border-radius: 5px; border: 1px solid #ffeeba; }
+        table { border-collapse: collapse; width: 700px; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .btn { padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 4px; margin-top: 15px;}
+        .day-links a { text-decoration: none; padding: 8px 12px; border: 1px solid #007bff; margin-right: 5px; color: #007bff; border-radius: 4px; }
+        .day-links a.active { background-color: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <div style="margin-bottom: 20px;">
+        <a href="/Menu/Orders" style="background-color: #28a745; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; font-weight: bold;">Мої замовлення</a>
+    </div>
+
+    <h2>Меню на тиждень</h2>
+
+    <div class="day-links" style="margin-bottom: 20px;">
+        @foreach (var day in daysUk)
+        {
+            <a href="/Menu/Index?day=@day.Key" class="@(selectedDay == day.Key ? "active" : "")">@day.Value</a>
+        }
+    </div>
+
+    <div style="background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+        <form method="get" action="/Menu/Index">
+            <input type="hidden" name="day" value="@selectedDay" />
+            <strong>Пошук страв:</strong>
+            <input type="text" name="searchQuery" value="@ViewBag.SearchQuery" placeholder="Назва або категорія..." style="padding: 6px; width: 250px;" />
+            <button type="submit" class="btn" style="margin-top: 0;">Шукати</button>
+            <a href="/Menu/Index?day=@selectedDay" style="margin-left: 10px; text-decoration: none;">Скинути</a>
+        </form>
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="success-box">
+            <strong>@TempData["Message"]</strong><br/>До сплати: <b>@TempData["TotalAmount"] грн.</b>
+        </div>
+    }
+    @if (TempData["Error"] != null) { <p class="error">@TempData["Error"]</p> }
+
+    <h3>Страви на @daysUk[selectedDay].ToLower()</h3>
+
+    @if (Model.Count == 0) 
+    { 
+        if (alternativeDays != null && alternativeDays.Count > 0)
+        {
+            <div class="info-box">
+                <strong>На цей день такої страви немає</strong>
+                <p style="margin-bottom: 5px; margin-top: 10px;">Перегляньте у ці дні:</p>
+                <ul style="margin-top: 0;">
+                    @foreach(DayOfWeek day in alternativeDays)
+                    {
+                        <li><a href="/Menu/Index?day=@day&searchQuery=@ViewBag.SearchQuery" style="color: #0056b3;">@daysUk[day]</a></li>
+                    }
+                </ul>
+            </div>
+        }
+        else
+        {
+            <p><i>На цей день меню ще не сформовано або страв за вашим запитом не знайдено взагалі.</i></p> 
+        }
+    }
+    else
+    {
+        <form asp-controller="Menu" asp-action="Order" method="post">
+            <input type="hidden" name="currentDay" value="@selectedDay" />
+            <table>
+                <thead>
+                    <tr>
+                        <th>Вибір</th> <th>Назва</th> <th>Категорія</th> <th>Ціна</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (DishDTO item in Model)
+                    {
+                        <tr style="@(item.IsComplexMeal ? "background-color: #e6f7ff;" : "")">
+                            <td><input type="checkbox" name="selectedIds" value="@item.Id" class="dish-checkbox" data-is-complex="@item.IsComplexMeal.ToString().ToLower()" /></td>
+                            <td>@(item.IsComplexMeal ? Html.Raw($"<strong>{item.Name}</strong>") : item.Name)</td>
+                            <td>@item.Category</td>
+                            <td>@item.Price грн</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <button type="submit" class="btn">Замовити обране</button>
+        </form>
+    }
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const checkboxes = document.querySelectorAll('.dish-checkbox');
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', function () {
+                    let hasComplex = false;
+                    let hasIndiv = false;
+                    checkboxes.forEach(box => {
+                        if (box.checked) {
+                            if (box.dataset.isComplex === 'true') hasComplex = true;
+                            else hasIndiv = true;
+                        }
+                    });
+                    checkboxes.forEach(box => {
+                        if (!box.checked) {
+                            if (hasComplex && box.dataset.isComplex === 'false') box.disabled = true;
+                            else if (hasIndiv && box.dataset.isComplex === 'true') box.disabled = true;
+                            else box.disabled = false;
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

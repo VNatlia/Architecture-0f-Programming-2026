@@ -1,0 +1,40 @@
+using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
+using FoodDelivery.BLL.Interfaces;
+
+namespace FoodDelivery.DAL.Repositories;
+
+public class GenericRepository<T> : IRepository<T> where T : class
+{
+    private readonly DbSet<T> _dbSet;
+
+    public GenericRepository(AppDbContext context)
+    {
+        _dbSet = context.Set<T>();
+    }
+
+    public async Task<List<T>> GetAllAsync()
+    {
+        return await _dbSet.ToListAsync();
+    }
+
+    public async Task<List<T>> FindAsync(Expression<Func<T, bool>> predicate)
+    {
+        return await _dbSet.Where(predicate).ToListAsync();
+    }
+
+    public async Task AddAsync(T entity)
+    {
+        await _dbSet.AddAsync(entity);
+    }
+
+    public async Task<T> GetByIdAsync(int id)
+    {
+        return await _dbSet.FindAsync(id);
+    }
+
+    public void Remove(T entity)
+    {
+        _dbSet.Remove(entity);
+    }
+}
